@@ -139,7 +139,7 @@ padding）的 `c32.c` 编译成功，产物 2,628 B、用时约 3 秒；`RUN OK`
 输入固定为同目录的 `in.c`，输出 `out.lav`；GBK 源需要同目录 `gbk.dat`。
 当前每次编译还会写一个 `stats.txt`（各表峰值），便于调参，可忽略。
 
-编译速度做了两层优化，都没有改变 VM 语义或编译输出：
+编译速度的关键优化都没有改变 VM 语义或编译输出：
 
 1. 编译器自身：`copy_name()` 原来用 LavaX 循环逐字节拷贝整个 token 名
    （设备侧 128 B/次），占 menu 编译约 80% 的 VM 步数；改成系统 `memcpy`
@@ -148,6 +148,12 @@ padding）的 `c32.c` 编译成功，产物 2,628 B、用时约 3 秒；`RUN OK`
    `-fno-jump-tables`/`-fno-tree-switch-conversion`），加
    `-fno-stack-protector`/`-fno-exceptions`，并让 LavaVM 单独用 `-O3`
    （`lib/LavaVM/library.json`）。
+3. VM 连续 data 的 16/32 位读写使用 ESP32-S3 的硬件非对齐
+   `l16ui/l32i/s16i/s32i`，不再为每个字节调用 `DataStore::operator[]`；
+   分页路径、边界检查和调试 hook 不变。2026-12-01 同一台 Cardputer ADV
+   编译 `tutorial/examples/tetris.c`，不带 `LAVA_PROFILE` 的三轮中位耗时从
+   **5.7290 秒降为 4.8878 秒**（下降 14.68%，速度提升 17.21%）；计时从发出
+   `RUN` 到返回启动菜单，生成的 4,376 B `.lav` 与 lc 逐字节一致。
 
 Cardputer ADV 上 menu.c 从约 76.5 秒降到 **约 10 秒**；输出仍与 lc 逐字节
 一致，tiny.c、浮点用例和 127 个差分用例都做了验证。

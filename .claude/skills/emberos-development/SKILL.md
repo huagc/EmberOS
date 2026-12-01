@@ -267,15 +267,15 @@ pio run -e m5stack-cardputer-captft -t upload --upload-port "$PORT"
 
 | 资产 | 说明 |
 |---|---|
-| `dist/emberos-cardputer-adv-v1.0.1-firmware.bin` | 合并镜像，写 `0x0` |
-| `dist/emberos-cardputer-adv-v1.0.1-tfcard.zip` | 解压到 FAT32 卡根目录 |
-| `dist/SHA256SUMS-1.0.1.txt` | 校验值 |
+| `dist/emberos-cardputer-adv-v1.1.0-firmware.bin` | 合并镜像，写 `0x0` |
+| `dist/emberos-cardputer-adv-v1.1.0-tfcard.zip` | 解压到 FAT32 卡根目录 |
+| `dist/SHA256SUMS-1.1.0.txt` | 校验值 |
 
 合并镜像烧录必须使用 USB-JTAG 的无 stub 模式：
 
 ```bash
 esptool.py --chip esp32s3 -p "$PORT" -b 115200 --no-stub write_flash 0x0 \
-  dist/emberos-cardputer-adv-v1.0.1-firmware.bin
+  dist/emberos-cardputer-adv-v1.1.0-firmware.bin
 ```
 
 或运行 `tools/flash_firmware.sh "$PORT"` / `tools\flash_firmware.bat COMx`。不要省略 `--no-stub`，否则可能报 `Unable to verify flash chip connection`。

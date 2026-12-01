@@ -15,6 +15,42 @@ namespace lava {
 
 namespace {
 
+uint16_t readUnaligned16(const uint8_t* pointer) {
+    uint16_t value;
+#ifdef ESP32S3
+    __asm__ volatile("l16ui %0, %1, 0" : "=r"(value) : "r"(pointer) : "memory");
+#else
+    std::memcpy(&value, pointer, sizeof(value));
+#endif
+    return value;
+}
+
+uint32_t readUnaligned32(const uint8_t* pointer) {
+    uint32_t value;
+#ifdef ESP32S3
+    __asm__ volatile("l32i %0, %1, 0" : "=r"(value) : "r"(pointer) : "memory");
+#else
+    std::memcpy(&value, pointer, sizeof(value));
+#endif
+    return value;
+}
+
+void writeUnaligned16(uint8_t* pointer, uint16_t value) {
+#ifdef ESP32S3
+    __asm__ volatile("s16i %0, %1, 0" :: "r"(value), "r"(pointer) : "memory");
+#else
+    std::memcpy(pointer, &value, sizeof(value));
+#endif
+}
+
+void writeUnaligned32(uint8_t* pointer, uint32_t value) {
+#ifdef ESP32S3
+    __asm__ volatile("s32i %0, %1, 0" :: "r"(value), "r"(pointer) : "memory");
+#else
+    std::memcpy(pointer, &value, sizeof(value));
+#endif
+}
+
 // LavaXVM keeps crc1[]/crc2[] (the low/high bytes of the CRC-16/CCITT
 // polynomial 0x1021 byte table) for its Crc16 syscall; build the table once
 // (C++11: a constexpr loop would need the firmware to use C++14).
@@ -280,7 +316,16 @@ bool Vm::loadData(size_t address, uint8_t size, int32_t& value) {
     if (address > data_.size() || size > data_.size() - address) {
         return fail("data read out of range");
     }
-    if (size == 1) {
+    if (!data_.paged()) {
+        const uint8_t* pointer = data_.data() + address;
+        if (size == 1) {
+            value = pointer[0];
+        } else if (size == 2) {
+            value = static_cast<int16_t>(readUnaligned16(pointer));
+        } else {
+            value = static_cast<int32_t>(readUnaligned32(pointer));
+        }
+    } else if (size == 1) {
         value = data_[address];
     } else if (size == 2) {
         value = static_cast<int16_t>(static_cast<uint16_t>(data_[address]) |
@@ -302,7 +347,16 @@ bool Vm::storeData(size_t address, uint8_t size, int32_t value) {
         return fail("data write out of range");
     }
     const uint32_t raw = static_cast<uint32_t>(value);
-    if (size == 1) {
+    if (!data_.paged()) {
+        uint8_t* pointer = data_.data() + address;
+        if (size == 1) {
+            pointer[0] = static_cast<uint8_t>(raw);
+        } else if (size == 2) {
+            writeUnaligned16(pointer, static_cast<uint16_t>(raw));
+        } else {
+            writeUnaligned32(pointer, raw);
+        }
+    } else if (size == 1) {
         data_[address] = static_cast<uint8_t>(raw);
     } else if (size == 2) {
         data_[address] = static_cast<uint8_t>(raw);

@@ -228,15 +228,15 @@ void main()
 
 ## Quick start
 
-### Use Release 1.0.1 (recommended)
+### Use Release 1.1.0 (recommended)
 
-GitHub [Release 1.0.1](https://github.com/huagc/EmberOS/releases/tag/v1.0.1) provides the following assets:
+GitHub [Release 1.1.0](https://github.com/huagc/EmberOS/releases/tag/v1.1.0) provides the following assets:
 
 | Asset | Purpose |
 |---|---|
-| `emberos-cardputer-adv-v1.0.1-firmware.bin` | Merged flash image: bootloader + partition table + firmware, written at `0x0` |
-| `emberos-cardputer-adv-v1.0.1-tfcard.zip` | TF-card contents: extract to the FAT32 card root |
-| `SHA256SUMS-1.0.1.txt` | SHA-256 checksums for both assets |
+| `emberos-cardputer-adv-v1.1.0-firmware.bin` | Merged flash image: bootloader + partition table + firmware, written at `0x0` |
+| `emberos-cardputer-adv-v1.1.0-tfcard.zip` | TF-card contents: extract to the FAT32 card root |
+| `SHA256SUMS-1.1.0.txt` | SHA-256 checksums for both assets |
 
 #### 1. Flash the prebuilt firmware
 
@@ -253,7 +253,7 @@ Or call esptool directly:
 
 ```bash
 esptool.py --chip esp32s3 -p /dev/ttyACM0 -b 115200 --no-stub \
-  write_flash 0x0 emberos-cardputer-adv-v1.0.1-firmware.bin
+  write_flash 0x0 emberos-cardputer-adv-v1.1.0-firmware.bin
 ```
 
 Windows:
@@ -267,7 +267,7 @@ tools\flash_firmware.bat COM5
 #### 2. Write the TF card
 
 1. Format the TF card as **FAT32**.
-2. Extract `emberos-cardputer-adv-v1.0.1-tfcard.zip` and put **its contents** in the card root. Do not create an extra wrapper directory.
+2. Extract `emberos-cardputer-adv-v1.1.0-tfcard.zip` and put **its contents** in the card root. Do not create an extra wrapper directory.
 3. The card root should contain `lava/`, `LAVA2/`, `LavaData/`, `README-FIRST.txt`, and `THIRD-PARTY.md`.
 
 The card package contains the launcher, editor, on-device compiler entry point, bilingual tutorial, dictionary, themes, and the collected LavaX games. The dictionary is about 57 MB, so the card package is relatively large.

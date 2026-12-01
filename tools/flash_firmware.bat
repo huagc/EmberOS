@@ -2,7 +2,7 @@
 setlocal
 rem Flash the merged release image to a Cardputer ADV.
 rem Cardputer ADV uses USB-JTAG; --no-stub is required.
-set "VERSION=1.0.1"
+set "VERSION=1.1.0"
 set "ROOT=%~dp0.."
 set "DEFAULT_IMAGE=%ROOT%\dist\emberos-cardputer-adv-v%VERSION%-firmware.bin"
 if "%~1"=="" (

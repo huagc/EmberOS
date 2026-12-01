@@ -3,7 +3,7 @@
 # Cardputer ADV uses USB-JTAG; --no-stub is required.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION=1.0.1
+VERSION=1.1.0
 DEFAULT_IMAGE="$ROOT/dist/emberos-cardputer-adv-v${VERSION}-firmware.bin"
 
 if [ $# -lt 1 ]; then
