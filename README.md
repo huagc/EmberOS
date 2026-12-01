@@ -44,6 +44,15 @@ EmberOS（火种OS）运行在 **M5Stack Cardputer ADV** 上，是一套可以�
 
 接线图见 [TERM512 外屏接线](docs/hardware/term512-wiring.png)。
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/hardware/cardputer-adv-launcher.jpg" width="420" alt="Cardputer ADV 实机运行 EmberOS 启动器"><br>Cardputer ADV 实机：启动器</td>
+    <td align="center"><img src="docs/hardware/cardputer-adv-editor.jpg" width="420" alt="Cardputer ADV 实机运行 EmberOS 编辑器"><br>Cardputer ADV 实机：编辑器</td>
+  </tr>
+</table>
+
+照片中是 Cardputer ADV 与 TERM512 外屏的实际组合：大屏为外屏，机身自带的小屏未使用。
+
 ## 核心特点
 
 ### 1. 端侧编译器，而且能够自举

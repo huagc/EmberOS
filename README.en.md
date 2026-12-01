@@ -43,6 +43,15 @@ Turn it on and the pixel ember appears. Open the launcher and the editor, write 
 
 Wiring reference: [TERM512 panel wiring](docs/hardware/term512-wiring.png).
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/hardware/cardputer-adv-launcher.jpg" width="420" alt="Cardputer ADV running the EmberOS launcher"><br>Cardputer ADV: launcher (Chinese UI shown)</td>
+    <td align="center"><img src="docs/hardware/cardputer-adv-editor.jpg" width="420" alt="Cardputer ADV running the EmberOS editor"><br>Cardputer ADV: editor</td>
+  </tr>
+</table>
+
+These photos show the actual Cardputer ADV with the TERM512 external panel. The large screen is the external panel; the Cardputer's built-in display is not used.
+
 ## Highlights
 
 ### 1. An on-device compiler that can bootstrap itself
