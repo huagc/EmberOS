@@ -152,10 +152,29 @@ EmberOS executes real GVM1 `.lav` bytecode and preserves the graphics, keyboard,
 - First-party tutorial programs and collected programs are kept separate with clear provenance.
 
 <p align="center">
-  <img src="docs/screenshots/tetris-en.png" width="320" alt="LavaX Tetris running on the external panel">
+  <img src="docs/screenshots/tetris-en.png" width="320" alt="First-party LavaX Tetris running on the external panel">
 </p>
 
-The screenshot above is the tutorial's original Tetris running on the external panel. Collected third-party games such as Shenzhou, checkers, and biorhythm retain their original in-game language and artwork; their gallery is in the [Chinese README](README.md).
+The screenshot above is the tutorial's original Tetris running on the external panel. It is first-party, so its UI follows the selected language.
+
+The following are also real captures, not mockups: collected programs running on the same TERM512 320x240 panel. 160x80 programs run scaled with black bars above and below.
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/shenzhou-menu.png" width="320" alt="Shenzhou startup menu on the external panel"><br>Shenzhou: start menu</td>
+    <td align="center"><img src="docs/screenshots/shenzhou-map.png" width="320" alt="Shenzhou in-game map on the external panel"><br>Shenzhou: in-game map</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/biorhythm.png" width="320" alt="Biorhythm date entry on the external panel"><br>Biorhythm: date entry</td>
+    <td align="center"><img src="docs/screenshots/checkers.png" width="320" alt="Star Shadow Checkers mode selection on the external panel"><br>Checkers: mode selection</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/lavax-tetris.png" width="320" alt="Collected classic LavaX Tetris in game"><br>Collected classic Tetris: in game</td>
+    <td>Collected programs keep their own graphics, palette, keyboard handling, and resource layout; EmberOS supplies the VM and device services they expect. They retain their original Chinese text and artwork, which EmberOS renders through its GB2312 support.</td>
+  </tr>
+</table>
+
+Shenzhou captures cover the start menu and the in-game map; the other programs show existing graphics, text, and input logic running directly on the external panel. The Chinese text in these captures is part of the original programs, not a localization gap.
 
 ### 8. USB turns the device into a PC debug target
 
