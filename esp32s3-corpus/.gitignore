@@ -1,0 +1,4 @@
+.pio/
+corpus/
+src/embedded_corpus.S
+src/embedded_manifest.h

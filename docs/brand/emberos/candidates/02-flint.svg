@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">EmberOS 标志候选 02 · 石火 Flint Spark</title>
+  <desc id="desc">两块石头一敲，火星先亮起来。</desc>
+<rect width="64" height="64" rx="14" fill="#241512"/>
+      <path d="M6 55 L9 45 L18 40 L26 41 L31 47 L31 55 Z" fill="#5C4030"/>
+      <path d="M9 45 L18 40 L24 44 L16 47 Z" fill="#75543F"/>
+      <path d="M58 55 L55 45 L46 40 L38 41 L33 47 L33 55 Z" fill="#5C4030"/>
+      <path d="M55 45 L46 40 L40 44 L48 47 Z" fill="#75543F"/>
+      <circle cx="32" cy="38" r="8" fill="#FFAE3D" opacity=".18"/>
+      <circle cx="32" cy="38" r="1.8" fill="#FFE3A8"/>
+      <path d="M32 24 C32.8 32.2 35.3 35.4 43 37 C35.3 38.6 32.8 41.8 32 50 C31.2 41.8 28.7 38.6 21 37 C28.7 35.4 31.2 32.2 32 24 Z" fill="#F05A1E"/>
+      <path d="M32 31.4 C32.4 34.6 33.4 35.9 36.6 37 C33.4 38.1 32.4 39.4 32 42.6 C31.6 39.4 30.6 38.1 27.4 37 C30.6 35.9 31.6 34.6 32 31.4 Z" fill="#FFAE3D"/>
+      <circle cx="44" cy="23" r="1.6" fill="#FFAE3D"/>
+      <circle cx="50" cy="18" r="1.1" fill="#F05A1E"/>
+      <circle cx="55" cy="14" r=".9" fill="#FFAE3D" opacity=".9"/>
+</svg>

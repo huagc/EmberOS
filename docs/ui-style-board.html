@@ -1,0 +1,691 @@
+<title>Lava 编辑器风格板</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* Design plan: an engineering spec sheet. Green-grey paper, hairline grid,
+   IBM Plex type, and only the four device screens carry saturated colour. */
+:root {
+  color-scheme: light;
+  --bg: #ECEDE7;
+  --surface: #F7F7F2;
+  --ink: #1B1D19;
+  --muted: #5F655B;
+  --line: #D3D6CC;
+  --accent: #2F5B45;
+  --font-display: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans SC", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shot-scale: 2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111310;
+    --surface: #181B16;
+    --ink: #E5E8DF;
+    --muted: #9AA294;
+    --line: #2C312A;
+    --accent: #8FC3A4;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111310;
+  --surface: #181B16;
+  --ink: #E5E8DF;
+  --muted: #9AA294;
+  --line: #2C312A;
+  --accent: #8FC3A4;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+::selection { background: var(--accent); color: var(--bg); }
+
+.page { max-width: 1360px; margin-inline: auto; padding-block: 0 72px; }
+
+.masthead { padding-block: 64px 36px; border-bottom: 1px solid var(--line); }
+.eyebrow {
+  display: flex; align-items: center; gap: 9px;
+  margin: 0;
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.eyebrow::before { content: ""; width: 6px; height: 6px; background: var(--accent); flex: none; }
+h1 {
+  margin: 20px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5.4vw, 62px);
+  line-height: 1.04; letter-spacing: -.03em; font-weight: 600;
+  text-wrap: balance;
+}
+.lede {
+  max-width: 66ch; margin: 20px 0 0;
+  font-size: 16px; line-height: 1.75; color: var(--muted);
+}
+.lede em { font-style: normal; color: var(--ink); }
+
+.constraints {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 34px 0 0; padding: 0; list-style: none;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.constraints li { padding: 12px 16px 13px; border-right: 1px solid var(--line); }
+.constraints li:first-child { padding-left: 0; }
+.constraints li:last-child { border-right: 0; padding-right: 0; }
+.constraints span {
+  display: block;
+  font: 500 9px/1.4 var(--font-mono);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.constraints b {
+  display: block; margin-top: 3px;
+  font: 500 15px/1.5 var(--font-mono); font-weight: 500;
+  color: var(--ink); letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.jump {
+  display: flex; flex-wrap: wrap; gap: 6px 20px;
+  padding-block: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.jump a {
+  display: inline-flex; align-items: center; gap: 7px;
+  color: var(--muted); text-decoration: none;
+  font: 500 12px/1.6 var(--font-mono); letter-spacing: .05em;
+}
+.jump a::before { content: ""; width: 7px; height: 7px; background: var(--dot, var(--muted)); box-shadow: 0 0 0 1px var(--line); flex: none; }
+.jump a:hover { color: var(--ink); }
+.jump a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.intro {
+  max-width: 66ch; margin: 26px 0 0;
+  font-size: 14px; line-height: 1.75; color: var(--muted);
+}
+
+.style { padding-block: 52px 34px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+.style-head { display: flex; align-items: flex-start; gap: 14px; }
+.style-dot { width: 10px; height: 10px; margin-top: 11px; flex: none; background: var(--dot); box-shadow: 0 0 0 1px var(--line); }
+.style-title { flex: 1; min-width: 0; }
+h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.6vw, 32px);
+  line-height: 1.2; letter-spacing: -.02em; font-weight: 600;
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+}
+h2 small {
+  font: 400 10px/1.4 var(--font-mono);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.thesis { max-width: 62ch; margin: 6px 0 0; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.tag {
+  margin-left: auto; align-self: flex-start; flex: none;
+  padding: 4px 9px; border: 1px solid var(--line);
+  font: 500 10px/1.5 var(--font-mono); letter-spacing: .08em; color: var(--muted);
+  white-space: nowrap;
+}
+
+.screens {
+  display: grid;
+  grid-template-columns: repeat(2, calc(320px * var(--shot-scale)));
+  gap: 24px;
+  margin-top: 26px;
+}
+.shot { margin: 0; min-width: 0; }
+.shot-frame {
+  position: relative;
+  width: calc(320px * var(--shot-scale));
+  height: calc(240px * var(--shot-scale));
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.shot figcaption {
+  display: flex; justify-content: space-between; gap: 12px;
+  margin-top: 9px;
+  font: 500 10px/1.5 var(--font-mono);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.shot figcaption span:last-child { font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+
+.specs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 26px; padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.spec h3 {
+  margin: 0 0 9px;
+  font: 500 9px/1.4 var(--font-mono);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+}
+.spec p { margin: 0; font-size: 14px; line-height: 1.7; }
+.pal { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+.pal i { display: block; width: 22px; height: 22px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); }
+.spec .note { color: var(--muted); font-size: 13px; }
+
+.compare { margin-top: 64px; }
+.compare h2 { font-size: clamp(24px, 2.6vw, 32px); }
+.table-wrap { margin-top: 18px; overflow-x: auto; }
+table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th {
+  font: 500 9px/1.4 var(--font-mono);
+  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+}
+td:first-child { font-weight: 500; }
+.cell { display: inline-flex; align-items: center; gap: 9px; }
+.cell i { width: 8px; height: 8px; flex: none; background: var(--dot); box-shadow: 0 0 0 1px var(--line); }
+
+.pick { max-width: 76ch; margin-top: 46px; padding: 2px 0 2px 20px; border-left: 2px solid var(--accent); }
+.pick h2 { font-size: 24px; margin-bottom: 10px; }
+.pick p { margin: 0 0 12px; font-size: 15px; line-height: 1.8; color: var(--muted); }
+.pick p:last-child { margin-bottom: 0; }
+.pick strong { color: var(--ink); font-weight: 500; }
+
+.foot {
+  margin-top: 56px; padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font: 400 11px/1.8 var(--font-mono);
+  color: var(--muted); letter-spacing: .02em;
+}
+
+/* ---------- Device screens (fixed 320x240, scaled by --shot-scale) ---------- */
+.screen {
+  --s-bg: #fff; --s-ink: #111; --s-muted: #666; --s-faint: #999;
+  --s-accent: #c00; --s-kw: #c00; --s-fn: #111; --s-str: #36c; --s-num: #080; --s-com: #888;
+  --s-sel: #eee; --s-top: #fff; --s-topline: #ddd; --s-brand: #c00; --s-file: #111;
+  --s-badgebg: transparent; --s-badgefg: #666; --s-badgebd: #ccc;
+  --s-status: #fff; --s-statusline: #ddd; --s-statusfg: #666; --s-statusaccent: #c00;
+  --s-gutter: #eee; --s-caret: #c00;
+  --s-ok: #080; --s-warn: #a60; --s-err: #b00;
+  position: relative;
+  width: 320px; height: 240px;
+  overflow: hidden;
+  background: var(--s-bg); color: var(--s-ink);
+  font-family: var(--font-mono);
+  font-size: 12px; line-height: 12px;
+  transform: scale(var(--shot-scale));
+  transform-origin: top left;
+}
+.screen .top {
+  position: absolute; inset: 0 0 auto 0; height: 22px;
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 8px;
+  background: var(--s-top);
+  border-bottom: 1px solid var(--s-topline);
+  font-size: 12px; line-height: 12px; white-space: nowrap;
+}
+.screen .brand { font-weight: 700; font-size: 11px; letter-spacing: .1em; color: var(--s-brand); }
+.screen .sep { color: var(--s-faint); }
+.screen .file { color: var(--s-file); }
+.screen .right { margin-left: auto; display: flex; align-items: center; gap: 7px; }
+.screen .badge {
+  padding: 0 3px; border: 1px solid var(--s-badgebd);
+  background: var(--s-badgebg); color: var(--s-badgefg);
+  font-size: 12px; line-height: 14px;
+}
+.screen .batt { position: relative; width: 14px; height: 7px; border: 1px solid var(--s-muted); }
+.screen .batt::after { content: ""; position: absolute; right: -3px; top: 2px; width: 2px; height: 3px; background: var(--s-muted); }
+.screen .batt i { position: absolute; left: 1px; top: 1px; bottom: 1px; width: 8px; background: var(--s-ok); }
+
+.screen .code { position: absolute; top: 22px; left: 0; right: 0; bottom: 14px; padding-top: 6px; }
+.screen .ln { display: flex; height: 12px; line-height: 12px; }
+.screen .no {
+  flex: 0 0 25px; padding-right: 5px; text-align: right;
+  color: var(--s-faint); border-right: 1px solid var(--s-gutter);
+  font-variant-numeric: tabular-nums;
+}
+.screen .src { padding-left: 6px; white-space: pre; }
+.screen .ln.cur { background: var(--s-sel); }
+.screen .ln.cur .no { color: var(--s-accent); }
+.screen .kw, .screen .pp { color: var(--s-kw); }
+.screen .fn { color: var(--s-fn); }
+.screen .str { color: var(--s-str); }
+.screen .num { color: var(--s-num); }
+.screen .com { color: var(--s-com); }
+.screen .caret { display: inline-block; width: 5px; height: 11px; background: var(--s-caret); vertical-align: -1px; }
+
+.screen .log { position: absolute; top: 22px; left: 0; right: 0; bottom: 14px; padding: 7px 8px 0; }
+.screen .ll { height: 12px; line-height: 12px; white-space: pre; overflow: hidden; }
+.screen .lab { display: inline-block; width: 46px; color: var(--s-muted); }
+.screen .prompt { color: var(--s-accent); }
+.screen .ok { color: var(--s-ok); }
+.screen .warn { color: var(--s-warn); }
+.screen .err { color: var(--s-err); }
+.screen .out { color: var(--s-ink); }
+
+.screen .status {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 0 8px;
+  background: var(--s-status);
+  border-top: 1px solid var(--s-statusline);
+  color: var(--s-statusfg);
+  font-size: 12px; line-height: 14px; white-space: nowrap;
+}
+.screen .status b { font-weight: 400; color: var(--s-statusaccent); }
+.screen .status .sep { color: var(--s-faint); padding: 0 4px; }
+
+/* 01 — Paper & Ink */
+.s-paper {
+  --s-bg: #F5F0E6; --s-ink: #221D17; --s-muted: #6B6155; --s-faint: #93866F;
+  --s-accent: #7C2D1F; --s-kw: #7C2D1F; --s-fn: #221D17; --s-str: #33557A;
+  --s-num: #2F6B4F; --s-com: #6F6353;
+  --s-sel: #E9DEC9; --s-top: #FBF8F1; --s-topline: #DCD1BE;
+  --s-brand: #7C2D1F; --s-file: #221D17;
+  --s-badgebg: transparent; --s-badgefg: #6B6155; --s-badgebd: #D9CCB9;
+  --s-status: #FBF8F1; --s-statusline: #DCD1BE; --s-statusfg: #6B6155; --s-statusaccent: #7C2D1F;
+  --s-gutter: #E4DAC9; --s-caret: #7C2D1F;
+  --s-ok: #2F6B4F; --s-warn: #744A0F; --s-err: #A63A2B;
+}
+
+/* 02 — Phosphor */
+.s-phosphor {
+  --s-bg: #0A0F0A; --s-ink: #D6F5C5; --s-muted: #83AA76; --s-faint: #6B8E60;
+  --s-accent: #F2B544; --s-kw: #E9FFDA; --s-fn: #BFE9AC; --s-str: #93C783;
+  --s-num: #A9D694; --s-com: #86A97A;
+  --s-sel: #152313; --s-top: #0F170E; --s-topline: #23381F;
+  --s-brand: #E9FFDA; --s-file: #D6F5C5;
+  --s-badgebg: transparent; --s-badgefg: #83AA76; --s-badgebd: #2F4A29;
+  --s-status: #D6F5C5; --s-statusline: #D6F5C5; --s-statusfg: #0A1408; --s-statusaccent: #0A1408;
+  --s-gutter: #1B2C17; --s-caret: #E9FFDA;
+  --s-ok: #B9F09F; --s-warn: #F2B544; --s-err: #FF6B5E;
+}
+.s-phosphor .status b { background: #0A1408; color: #D6F5C5; padding: 0 3px; }
+.s-phosphor .status .sep { color: #3E5A35; }
+
+/* 03 — Blueprint */
+.s-blueprint {
+  --s-bg: #0C1E2E; --s-ink: #E8F3FA; --s-muted: #8FB0C6; --s-faint: #6E93AB;
+  --s-accent: #47C7DA; --s-kw: #F0C24B; --s-fn: #7CDFEC; --s-str: #9AD9E8;
+  --s-num: #6FE0A8; --s-com: #86AAC0;
+  --s-sel: #17344C; --s-top: #11283C; --s-topline: #2A5875;
+  --s-brand: #47C7DA; --s-file: #E8F3FA;
+  --s-badgebg: transparent; --s-badgefg: #8FB0C6; --s-badgebd: #2E5A75;
+  --s-status: #11283C; --s-statusline: #2A5875; --s-statusfg: #8FB0C6; --s-statusaccent: #47C7DA;
+  --s-gutter: #1B3A50; --s-caret: #47C7DA;
+  --s-ok: #6FE0A8; --s-warn: #F0C24B; --s-err: #FF7A6B;
+  background-color: var(--s-bg);
+  background-image:
+    linear-gradient(to right, rgba(71, 199, 218, .07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(71, 199, 218, .07) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.s-blueprint .status { border-top-style: dashed; }
+.s-blueprint::after {
+  content: ""; position: absolute; inset: 3px; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(var(--s-accent), var(--s-accent)) left top / 5px 1px no-repeat,
+    linear-gradient(var(--s-accent), var(--s-accent)) left top / 1px 5px no-repeat,
+    linear-gradient(var(--s-accent), var(--s-accent)) right top / 5px 1px no-repeat,
+    linear-gradient(var(--s-accent), var(--s-accent)) right top / 1px 5px no-repeat,
+    linear-gradient(var(--s-accent), var(--s-accent)) left bottom / 5px 1px no-repeat,
+    linear-gradient(var(--s-accent), var(--s-accent)) left bottom / 1px 5px no-repeat,
+    linear-gradient(var(--s-accent), var(--s-accent)) right bottom / 5px 1px no-repeat,
+    linear-gradient(var(--s-accent), var(--s-accent)) right bottom / 1px 5px no-repeat;
+}
+
+/* 04 — Continuity */
+.s-flat {
+  --s-bg: #F6F7FB; --s-ink: #111827; --s-muted: #6B7280; --s-faint: #8A93A0;
+  --s-accent: #6C5CE7; --s-kw: #6C5CE7; --s-fn: #111827; --s-str: #00796B;
+  --s-num: #B45309; --s-com: #6B7280;
+  --s-sel: #F1EFFF; --s-top: #6C5CE7; --s-topline: #6C5CE7;
+  --s-brand: #FFD166; --s-file: #FFFFFF;
+  --s-badgebg: #FFFFFF; --s-badgefg: #6C5CE7; --s-badgebd: #FFFFFF;
+  --s-status: #FFFFFF; --s-statusline: #E5E7EB; --s-statusfg: #6B7280; --s-statusaccent: #6C5CE7;
+  --s-gutter: #F0F1F4; --s-caret: #6C5CE7;
+  --s-ok: #007A62; --s-warn: #B45309; --s-err: #C0392B;
+}
+.s-flat .top { padding-left: 12px; }
+.s-flat .top::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #FFD166; }
+.s-flat .sep { color: #D9D4FF; }
+.s-flat .badge { line-height: 14px; }
+.s-flat .batt { border-color: #FFFFFF; }
+.s-flat .batt::after { background: #FFFFFF; }
+.s-flat .batt i { background: #FFD166; }
+.s-flat .code {
+  top: 24px; left: 8px; right: 8px; bottom: 16px;
+  background: #FFFFFF; border: 1px solid var(--s-statusline);
+  padding-top: 6px;
+}
+.s-flat .log {
+  top: 24px; left: 8px; right: 8px; bottom: 16px;
+  background: #FFFFFF; border: 1px solid var(--s-statusline);
+  padding: 7px 7px 0;
+}
+
+@media (max-width: 1350px) { :root { --shot-scale: 1.75; } }
+@media (max-width: 1190px) { :root { --shot-scale: 1.5; } }
+@media (max-width: 1056px) { .screens { grid-template-columns: calc(320px * var(--shot-scale)); } }
+@media (max-width: 900px) {
+  .constraints { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .constraints li { padding: 12px 14px; }
+  .constraints li:nth-child(2n) { border-right: 0; }
+  .constraints li:nth-child(1), .constraints li:nth-child(2) { border-bottom: 1px solid var(--line); }
+  .constraints li:nth-child(1), .constraints li:nth-child(3) { padding-left: 0; }
+  .specs { grid-template-columns: 1fr; gap: 22px; }
+  .style-head { flex-wrap: wrap; }
+  .tag { margin-left: 24px; }
+}
+@media (max-width: 640px) {
+  .masthead { padding-block: 42px 28px; }
+  .style { padding-block: 40px 28px; }
+}
+@media (max-width: 540px) { :root { --shot-scale: 1.1; } }
+@media (max-width: 384px) { :root { --shot-scale: 1; } }
+@media (max-width: 352px) { :root { --shot-scale: .875; } }
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <p class="eyebrow">Cardputer ADV · Lava IDE · 320 × 240</p>
+    <h1>编辑器视觉方向</h1>
+    <p class="lede">同一套编辑、编译、运行界面，四种气质。预览按 320×240 的真实像素绘制后放大；每个方案控制在 16 个索引色内，字形只用 6×12 与 8×16 两档，界面上的每一根线都能由 <em>TextOut</em>、<em>Block</em>、<em>Line</em> 画出来。</p>
+    <ul class="constraints">
+      <li><span>画布</span><b>320 × 240</b></li>
+      <li><span>色数</span><b>≤ 16 索引</b></li>
+      <li><span>字形</span><b>6×12 · 8×16</b></li>
+      <li><span>形状</span><b>方角 · 1 px</b></li>
+    </ul>
+  </header>
+
+  <nav class="jump" aria-label="风格索引">
+    <a href="#paper" style="--dot:#7C2D1F">墨纸</a>
+    <a href="#phosphor" style="--dot:#CDF1BC">磷光</a>
+    <a href="#blueprint" style="--dot:#47C7DA">蓝图</a>
+    <a href="#continuity" style="--dot:#6C5CE7">延续</a>
+  </nav>
+
+  <p class="intro">四个方案共用 22px 顶栏、12px 行高和 14px 状态栏，只改变色彩、分割和材质。这样比较的是气质，不是功能。</p>
+
+  <section class="style" id="paper" style="--dot:#7C2D1F">
+    <header class="style-head">
+      <span class="style-dot"></span>
+      <div class="style-title">
+        <h2>墨纸 <small>Paper &amp; Ink</small></h2>
+        <p class="thesis">把编辑器做成稿纸：去掉边框与底色，只留一条砖红做强调。</p>
+      </div>
+      <span class="tag">阅读优先</span>
+    </header>
+    <div class="screens">
+      <figure class="shot">
+        <div class="shot-frame"><div class="screen s-paper" data-kind="editor"></div></div>
+        <figcaption><span>编辑器</span><span>320 × 240</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame"><div class="screen s-paper" data-kind="build"></div></div>
+        <figcaption><span>编译 / 运行</span><span>320 × 240</span></figcaption>
+      </figure>
+    </div>
+    <div class="specs">
+      <div class="spec">
+        <h3>色彩 · 8 个核心索引</h3>
+        <div class="pal">
+          <i style="--c:#F5F0E6" title="纸底 #F5F0E6"></i>
+          <i style="--c:#FBF8F1" title="纸面 #FBF8F1"></i>
+          <i style="--c:#221D17" title="墨 #221D17"></i>
+          <i style="--c:#6B6155" title="次级文字 #6B6155"></i>
+          <i style="--c:#DCD1BE" title="细线 #DCD1BE"></i>
+          <i style="--c:#7C2D1F" title="砖红 #7C2D1F"></i>
+          <i style="--c:#33557A" title="靛蓝 #33557A"></i>
+          <i style="--c:#2F6B4F" title="苔绿 #2F6B4F"></i>
+        </div>
+        <p class="note">纸色承托正文，砖红只给关键字、提示和光标；字符串走靛蓝，数字走苔绿。</p>
+      </div>
+      <div class="spec">
+        <h3>排印 · 构图</h3>
+        <p>6×12 正文，8×16 标题；25px 行号栏加一条 1px 竖线；顶栏只留底线。</p>
+      </div>
+      <div class="spec">
+        <h3>取舍</h3>
+        <p>长时间阅读最省力，也最不像一台掌上游戏机；和启动器并排会像两个产品。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="style" id="phosphor" style="--dot:#CDF1BC">
+    <header class="style-head">
+      <span class="style-dot"></span>
+      <div class="style-title">
+        <h2>磷光 <small>Phosphor</small></h2>
+        <p class="thesis">把 320×240 当成一台掌上终端：近黑底、绿磷光、反相状态栏。</p>
+      </div>
+      <span class="tag">高对比</span>
+    </header>
+    <div class="screens">
+      <figure class="shot">
+        <div class="shot-frame"><div class="screen s-phosphor" data-kind="editor"></div></div>
+        <figcaption><span>编辑器</span><span>320 × 240</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame"><div class="screen s-phosphor" data-kind="build"></div></div>
+        <figcaption><span>编译 / 运行</span><span>320 × 240</span></figcaption>
+      </figure>
+    </div>
+    <div class="specs">
+      <div class="spec">
+        <h3>色彩 · 8 个核心索引</h3>
+        <div class="pal">
+          <i style="--c:#0A0F0A" title="底色 #0A0F0A"></i>
+          <i style="--c:#0F170E" title="面板 #0F170E"></i>
+          <i style="--c:#D6F5C5" title="正文 #D6F5C5"></i>
+          <i style="--c:#83AA76" title="次级 #83AA76"></i>
+          <i style="--c:#23381F" title="细线 #23381F"></i>
+          <i style="--c:#E9FFDA" title="关键字 #E9FFDA"></i>
+          <i style="--c:#F2B544" title="警告 #F2B544"></i>
+          <i style="--c:#FF6B5E" title="错误 #FF6B5E"></i>
+        </div>
+        <p class="note">所有语法色落在同一绿色明度梯上，只有警告用琥珀、错误用珊瑚红。</p>
+      </div>
+      <div class="spec">
+        <h3>排印 · 构图</h3>
+        <p>顶栏与纸面同深；状态栏整条反相；光标是实心方块。</p>
+      </div>
+      <div class="spec">
+        <h3>取舍</h3>
+        <p>户外对比最好；语法只靠明度分层，不如多色方案一眼可辨。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="style" id="blueprint" style="--dot:#47C7DA">
+    <header class="style-head">
+      <span class="style-dot"></span>
+      <div class="style-title">
+        <h2>蓝图 <small>Blueprint</small></h2>
+        <p class="thesis">工程图纸的语言：深蓝底、16px 网格、青色刻度与四角标记。</p>
+      </div>
+      <span class="tag">工具感</span>
+    </header>
+    <div class="screens">
+      <figure class="shot">
+        <div class="shot-frame"><div class="screen s-blueprint" data-kind="editor"></div></div>
+        <figcaption><span>编辑器</span><span>320 × 240</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame"><div class="screen s-blueprint" data-kind="build"></div></div>
+        <figcaption><span>编译 / 运行</span><span>320 × 240</span></figcaption>
+      </figure>
+    </div>
+    <div class="specs">
+      <div class="spec">
+        <h3>色彩 · 8 个核心索引</h3>
+        <div class="pal">
+          <i style="--c:#0C1E2E" title="底色 #0C1E2E"></i>
+          <i style="--c:#11283C" title="面板 #11283C"></i>
+          <i style="--c:#E8F3FA" title="正文 #E8F3FA"></i>
+          <i style="--c:#8FB0C6" title="次级 #8FB0C6"></i>
+          <i style="--c:#244A63" title="网格 #244A63"></i>
+          <i style="--c:#47C7DA" title="结构青 #47C7DA"></i>
+          <i style="--c:#F0C24B" title="关键字黄 #F0C24B"></i>
+          <i style="--c:#6FE0A8" title="成功绿 #6FE0A8"></i>
+        </div>
+        <p class="note">青是结构色，黄给关键字，绿只给成功，错误用砖红。</p>
+      </div>
+      <div class="spec">
+        <h3>排印 · 构图</h3>
+        <p>1px 网格铺满画布；顶栏与状态栏各压一条实线；四角 5px 刻线。</p>
+      </div>
+      <div class="spec">
+        <h3>取舍</h3>
+        <p>最有仪器气质；网格与细线在低亮度下发闷，绘制成本也略高。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="style" id="continuity" style="--dot:#6C5CE7">
+    <header class="style-head">
+      <span class="style-dot"></span>
+      <div class="style-title">
+        <h2>延续 <small>Continuity</small></h2>
+        <p class="thesis">沿用启动器的 Young flat：白卡、紫头、黄条和青绿点缀。</p>
+      </div>
+      <span class="tag">与启动器同族</span>
+    </header>
+    <div class="screens">
+      <figure class="shot">
+        <div class="shot-frame"><div class="screen s-flat" data-kind="editor"></div></div>
+        <figcaption><span>编辑器</span><span>320 × 240</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame"><div class="screen s-flat" data-kind="build"></div></div>
+        <figcaption><span>编译 / 运行</span><span>320 × 240</span></figcaption>
+      </figure>
+    </div>
+    <div class="specs">
+      <div class="spec">
+        <h3>色彩 · 8 个核心索引</h3>
+        <div class="pal">
+          <i style="--c:#F6F7FB" title="底色 #F6F7FB"></i>
+          <i style="--c:#FFFFFF" title="白卡 #FFFFFF"></i>
+          <i style="--c:#111827" title="正文 #111827"></i>
+          <i style="--c:#6B7280" title="次级 #6B7280"></i>
+          <i style="--c:#E5E7EB" title="细线 #E5E7EB"></i>
+          <i style="--c:#6C5CE7" title="紫 #6C5CE7"></i>
+          <i style="--c:#FFD166" title="黄 #FFD166"></i>
+          <i style="--c:#007A62" title="青绿 #007A62"></i>
+        </div>
+        <p class="note">紫是唯一主色，黄只做 4px 侧条与电量；语法色借用青绿和琥珀。</p>
+      </div>
+      <div class="spec">
+        <h3>排印 · 构图</h3>
+        <p>22px 紫顶栏加 4px 黄条；代码放进 8px 内缩的白卡；状态栏也是白卡。</p>
+      </div>
+      <div class="spec">
+        <h3>取舍</h3>
+        <p>从菜单进入没有断裂感；大面积彩色让长代码阅读略吵。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare">
+    <h2>怎么选</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>方向</th><th>长时间阅读</th><th>夜间</th><th>与启动器</th><th>实现成本</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="cell"><i style="--dot:#7C2D1F"></i>墨纸</span></td><td>最好</td><td>需另配深色</td><td>差异明显</td><td>低</td></tr>
+          <tr><td><span class="cell"><i style="--dot:#CDF1BC"></i>磷光</span></td><td>好</td><td>原生</td><td>差异明显</td><td>低</td></tr>
+          <tr><td><span class="cell"><i style="--dot:#47C7DA"></i>蓝图</span></td><td>中</td><td>好</td><td>差异明显</td><td>中</td></tr>
+          <tr><td><span class="cell"><i style="--dot:#6C5CE7"></i>延续</span></td><td>中</td><td>需另配深色</td><td>完全一致</td><td>低</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pick">
+      <h2>我的建议</h2>
+      <p>默认选<strong>「延续」</strong>，再补一套<strong>「磷光」</strong>深色。启动器已经在用紫、青、黄的扁平语言，编辑器又从同一个列表里打开，视觉断裂比阅读疲劳更容易被感知；磷光和它共用同一套布局，只换调色板，是成本最低的组合。</p>
+      <p>如果你更常连续读代码，选<strong>「墨纸」</strong>，让编辑器单独成为一个安静的工作区。它和启动器会像两个产品，但边界清楚，也说得通。</p>
+      <p><strong>「蓝图」</strong>更适合留给编译与运行日志，作为限定皮肤；整屏代码铺网格，看久了会腻。</p>
+    </div>
+  </section>
+
+  <p class="foot">预览为 2× 像素放大，实际输出 320×240；色值为建议值，落地时按真机屏再校一次。内屏 240×135 时隐藏行号栏，状态栏只留 Ln 与编译提示。</p>
+</div>
+
+<script>
+(() => {
+  const code = [
+    '<span class="com">// 神州 · 地图滚动</span>',
+    '<span class="pp">#include</span> <span class="str">"ime2gb.h"</span>',
+    ' ',
+    '<span class="pp">#define</span> TILE <span class="num">16</span>',
+    '<span class="kw">int</span> px, py;',
+    ' ',
+    '<span class="kw">void</span> <span class="fn">move</span>(<span class="kw">int</span> dx, <span class="kw">int</span> dy) {',
+    '    px += dx;  py += dy;',
+    '    <span class="fn">XDraw</span>(dx &lt; <span class="num">0</span> ? <span class="num">0</span> : <span class="num">1</span>, <span class="num">0</span>);<span class="caret"></span>',
+    '    <span class="fn">WriteBlock</span>(<span class="num">0</span>, <span class="num">0</span>, <span class="num">320</span>, <span class="num">160</span>,',
+    '               <span class="num">0x40</span>, map);',
+    '}',
+    ' ',
+    '<span class="kw">void</span> <span class="fn">main</span>() {',
+    '    <span class="fn">SetGraphMode</span>(<span class="num">8</span>);',
+    '    <span class="fn">move</span>(<span class="num">1</span>, <span class="num">0</span>);'
+  ];
+  const rows = code.map((src, i) =>
+    '<div class="ln' + (i === 8 ? ' cur' : '') + '"><span class="no">' + (i + 1) +
+    '</span><span class="src">' + src + '</span></div>'
+  ).join('');
+
+  const top = (kind) =>
+    '<div class="top">' +
+      '<span class="brand">LAVA</span>' +
+      '<span class="sep">/</span>' +
+      '<span class="file">scroll.c</span>' +
+      '<span class="right">' +
+        (kind === 'build' ? '<span class="badge">编译</span>' : '') +
+        '<span class="badge">24bit</span>' +
+        '<span class="batt"><i></i></span>' +
+      '</span>' +
+    '</div>';
+
+  const editor = top('editor') +
+    '<div class="code">' + rows + '</div>' +
+    '<div class="status"><span>Ln 9  Col 30</span><span>UTF-8</span><span><b>Fn+5</b> 编译</span></div>';
+
+  const log = [
+    '<span class="prompt">$</span> lavac scroll.c',
+    '<span class="lab">预处理</span>scroll.c -&gt; scroll.i',
+    '<span class="lab">编译</span>scroll.i -&gt; scroll.lav',
+    '<span class="lab">输出</span>1,842 字节 | 24bit',
+    '<span class="ok">[ OK ]</span>  0 个错误, 1 个警告',
+    '<span class="warn">[WARN]</span>  scroll.c:4  宏 TILE 未使用',
+    '<span class="lab">内存</span>72.4 KB 空闲 | 34.8 KB 最大块',
+    '<span class="lab">耗时</span>0.84 s',
+    ' ',
+    '<span class="prompt">$</span> run scroll.lav',
+    '<span class="out">地图 320×240 | 图块 40×25</span>',
+    '<span class="out">帧 16.7 ms | 堆 72.4 KB</span>',
+    '<span class="caret"></span>'
+  ].map((line) => '<div class="ll">' + line + '</div>').join('');
+
+  const build = top('build') +
+    '<div class="log">' + log + '</div>' +
+    '<div class="status"><span><b>Enter</b> 运行<span class="sep">|</span><b>Esc</b> 编辑</span><span>1,842 B</span></div>';
+
+  document.querySelectorAll('.screen[data-kind]').forEach((el) => {
+    el.innerHTML = el.dataset.kind === 'build' ? build : editor;
+  });
+})();
+</script>

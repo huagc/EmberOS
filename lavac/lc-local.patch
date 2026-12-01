@@ -1,0 +1,82 @@
+diff --git a/lavaCC/decl.c b/lavaCC/decl.c
+index 77c1111..034153f 100644
+--- a/lavaCC/decl.c
++++ b/lavaCC/decl.c
+@@ -40,7 +40,10 @@ void edit_addr(int *addr, int bytes)
+ {
+ 	int t;
+ 
+-	if (RamBits <= 16)
++	// 24-bit RAM keeps the reference LavaXVM frame layout: add_bp() copies
++	// the arguments to local_bp+6, so parameters must not be rounded up to
++	// a 4-byte boundary. Only the 32-bit (#bigram, flag 0x90) mode aligns.
++	if (RamBits != 32)
+ 		return;
+ 	if (bytes == 2)
+ 	{
+@@ -496,7 +499,9 @@ void keyfunc()
+ 	cur_xvar = 0;
+ 	cur_xlabel = 0;
+ 	// cur_tvar=cur_var++;
+-	if (RamBits > 16)
++	if (RamBits == 24)
++		tvar_addr = 6;
++	else if (RamBits > 16)
+ 		tvar_addr = 8;
+ 	else
+ 		tvar_addr = 5;
+diff --git a/lavaCC/error.c b/lavaCC/error.c
+index 0237739..40127b9 100644
+--- a/lavaCC/error.c
++++ b/lavaCC/error.c
+@@ -156,7 +156,7 @@ void cexit()
+ 	}
+ 	else if (CppName[0])
+ 	{
+-		remove(CppName);
++		/* keep .i for the self-hosted compiler differential tests */
+ 	}
+ 	if (prog)
+ 		free(prog);
+diff --git a/lavaCC/main.c b/lavaCC/main.c
+index 46eca5d..40e977c 100644
+--- a/lavaCC/main.c
++++ b/lavaCC/main.c
+@@ -801,7 +801,9 @@ int main(int argc, char *argv[])
+ 		golbal_var_update();
+ 	}
+ 	//
+-	if (RamBits > 16)
++	if (RamBits == 24)
++		*(opcode + 8) |= 0x80;
++	else if (RamBits > 16)
+ 		*(opcode + 8) |= 0x90;
+ 	*(opcode + 9) = ScreenWidth;
+ 	*(opcode + 10) = ScreenHeight;
+diff --git a/lavaCC/pre.c b/lavaCC/pre.c
+index 253f193..a4d6bc6 100644
+--- a/lavaCC/pre.c
++++ b/lavaCC/pre.c
+@@ -890,6 +890,13 @@ void pre_ctrl()
+ 		is_lava1 = 0; // debug:新增
+ 		all_in_ram = 0;
+ 	}
++	else if (strcmp((char *)tok.name, "ram24") == 0)
++	{
++		del_token();
++		RamBits = 24;
++		is_lava1 = 0;
++		all_in_ram = 0;
++	}
+ 	else if (strcmp((char *)tok.name, "width") == 0)
+ 	{
+ 		del_token();
+@@ -1110,7 +1117,7 @@ int convert_lava_directives(const char *infile, const char *outfile, int debug_v
+ 	if(debug_verbose) printf("Converting %s to %s ,debug_verbose[%d]\n", get_filename(infile), get_filename(outfile), debug_verbose);
+ 	char line[1024];
+ 	const char *directives[] = {"width", "height", "color", "pen", "autoscreen", 
+-	                             "watch", "secret", "loadall", "bigram", "encoding", NULL};
++	                             "watch", "secret", "loadall", "bigram", "ram24", "encoding", NULL};
+ 	
+ 	while (fgets(line, sizeof(line), fin)) {
+ 		// 检查是否是 LavaX 指令行: #directive ...

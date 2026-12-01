@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">EmberOS 标志候选 03 · 地火 Earthfire</title>
+  <desc id="desc">地壳裂开，火舌从缝里冲上来。</desc>
+<rect width="64" height="64" rx="14" fill="#3A241B"/>
+      <path d="M4 18 L16 20" stroke="#241512" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+      <path d="M48 16 L60 18" stroke="#241512" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+      <path d="M4 50 L13 51" stroke="#241512" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+      <path d="M51 50 L60 49" stroke="#241512" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+      <path d="M33 64 L29 56 L34 51 L30 45 L27 39 L32 34 L30 28 L33 22 L32 16" fill="none" stroke="#F05A1E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".15"/>
+      <circle cx="33" cy="61" r="7" fill="#F05A1E" opacity=".22"/>
+      <path d="M29 56 L21 53" fill="none" stroke="#F05A1E" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+      <path d="M36 32 L45 30" fill="none" stroke="#F05A1E" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+      <path d="M27 39 L19 37" fill="none" stroke="#F05A1E" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+      <path d="M33 64 L29 56 L34 51 L30 45 L27 39 L32 34 L30 28 L33 22 L32 16" fill="none" stroke="#F05A1E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M33 64 L29 56 L34 51 L30 45 L27 39 L32 34 L30 28 L33 22 L32 16" fill="none" stroke="#FFBF00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M37 10 C37.45 12.3 38.1 12.95 40.4 13.4 C38.1 13.85 37.45 14.5 37 16.8 C36.55 14.5 35.9 13.85 33.6 13.4 C35.9 12.95 36.55 12.3 37 10 Z" fill="#FFAE3D"/>
+      <circle cx="43" cy="15" r="1.2" fill="#F05A1E"/>
+      <circle cx="28" cy="12.5" r="1.1" fill="#FFAE3D" opacity=".8"/>
+</svg>

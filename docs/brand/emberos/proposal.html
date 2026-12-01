@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="EmberOS（火种 OS）的六个标志方向，含 320×240 / 8bpp 设备屏与启动器预览。">
+<title>EmberOS 标志提案</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#F6EFE6;
+    --fg:#1C1310;
+    --muted:#6F5B4E;
+    --line:#E3D5C5;
+    --card:#FFFBF5;
+    --card-2:#FBF2E6;
+    --accent:#C8430F;
+    --accent-ink:#8E2E0A;
+    --shadow:0 18px 40px -30px rgba(70,35,15,.4);
+    --brand-coal:#241512;
+    --brand-rock:#5A3B2B;
+    --brand-stone:#5C4030;
+    --brand-ember:#F05A1E;
+    --brand-amber:#FFAE3D;
+    --brand-core:#FFE3A8;
+    --brand-seal:#C8401A;
+    --brand-paper:#F7EFE4;
+    --dev-orange:#FF8000;
+    --dev-amber:#FFBF00;
+    --dev-red:#BF2000;
+    --dev-brown:#402000;
+    --dev-core:#FFFFBF;
+    --screen-bg:#0D0807;
+    --screen-fg:#F3E9DF;
+    --screen-muted:#A68E7D;
+    --screen-line:#2A1A13;
+    --screen-accent:#FF8A4C;
+    --screen-sel:#251510;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      color-scheme: dark;
+      --bg:#120D0B;
+      --fg:#F3E9DF;
+      --muted:#B29C8C;
+      --line:#33241C;
+      --card:#1B1310;
+      --card-2:#221711;
+      --accent:#FF8A4C;
+      --accent-ink:#FFB07A;
+      --shadow:0 18px 40px -30px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme: dark;
+    --bg:#120D0B;
+    --fg:#F3E9DF;
+    --muted:#B29C8C;
+    --line:#33241C;
+    --card:#1B1310;
+    --card-2:#221711;
+    --accent:#FF8A4C;
+    --accent-ink:#FFB07A;
+    --shadow:0 18px 40px -30px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    padding-block:clamp(28px,5vw,64px);
+    padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px));
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  h1,h2,h3{text-wrap:balance}
+  .kicker{
+    font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+    margin:0 0 18px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  .hero{padding-block:clamp(8px,2vw,24px) clamp(34px,6vw,64px);border-bottom:1px solid var(--line)}
+  .hero h1{
+    font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+    margin:0 0 12px;
+    font-size:clamp(56px,11vw,112px);
+    line-height:.92;
+    letter-spacing:-.05em;
+    font-weight:700;
+  }
+  .hero h1 span{color:var(--accent)}
+  .cn-line{
+    display:flex;align-items:center;gap:14px;
+    margin:0 0 26px;
+    font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+    font-weight:600;
+    font-size:clamp(16px,2.4vw,20px);
+    letter-spacing:.4em;
+    color:var(--muted);
+  }
+  .cn-line::before{content:"";width:30px;height:2px;background:var(--accent);flex:0 0 auto}
+  .lede{margin:0;font-size:clamp(17px,2vw,20px);line-height:1.6;max-width:44ch}
+  .meta{margin:16px 0 0;font-size:12.5px;letter-spacing:.03em;color:var(--muted)}
+  section{padding-block:clamp(34px,6vw,64px);border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 10px;flex-wrap:wrap}
+  h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:600;font-size:clamp(21px,2.6vw,27px);margin:0;letter-spacing:.02em}
+  .en-label{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .intro{margin:0 0 22px;max-width:62ch;color:var(--muted);font-size:14.5px}
+  .palette-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,54px);align-items:start}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px}
+  .sw{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+  .chip{width:19px;height:19px;border-radius:50%;border:1px solid var(--line);flex:0 0 auto}
+  .sw b{font-size:12.5px;font-weight:600}
+  .sw code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted)}
+  .chip-coal{background:var(--brand-coal)}
+  .chip-ember{background:var(--brand-ember)}
+  .chip-amber{background:var(--brand-amber)}
+  .chip-core{background:var(--brand-core)}
+  .chip-seal{background:var(--brand-seal)}
+  .chip-paper{background:var(--brand-paper)}
+  .palette-side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .subhead{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .devlist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .devlist li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+  .devlist code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--fg)}
+  .devlist .idx{font-size:10px;color:var(--muted)}
+  .devlist .dot{width:11px;height:11px;border-radius:3px;border:1px solid var(--line);flex:0 0 auto}
+  .d-orange{background:var(--dev-orange)}
+  .d-amber{background:var(--dev-amber)}
+  .d-red{background:var(--dev-red)}
+  .d-brown{background:var(--dev-brown)}
+  .d-core{background:var(--dev-core)}
+  .note{margin:18px 0 0;font-size:12px;line-height:1.7;color:var(--muted);max-width:70ch}
+  .note code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--fg)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+  .top{display:flex;gap:14px;align-items:flex-start}
+  .icon{width:96px;height:96px;flex:0 0 auto;display:block}
+  .num{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--accent);margin:2px 0 3px}
+  .card h3{font-family:"Noto Serif SC","Songti SC","SimSun",serif;margin:0;font-size:18px;font-weight:600;letter-spacing:.02em}
+  .card .en{display:block;margin-top:2px;font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .card p{margin:0;font-size:13.5px;line-height:1.6}
+  .card .fit{color:var(--muted);font-size:12px}
+  .sizes{display:flex;align-items:flex-end;gap:12px;padding-top:11px;margin-top:auto;border-top:1px dashed var(--line)}
+  .sizes svg{display:block}
+  .sizes .cap{margin-left:auto;font-size:10px;letter-spacing:.04em;color:var(--muted)}
+  .device{display:grid;grid-template-columns:1fr minmax(260px,360px);gap:clamp(24px,5vw,54px);align-items:center}
+  .device p{max-width:44ch;color:var(--muted);font-size:14.5px}
+  .device p strong{color:var(--fg);font-weight:600}
+  .screen{
+    width:100%;max-width:360px;aspect-ratio:4/3;margin-left:auto;
+    background:var(--screen-bg);color:var(--screen-fg);
+    border:1px solid var(--screen-line);border-radius:14px;
+    padding:12px;display:flex;flex-direction:column;gap:8px;
+    box-shadow:0 26px 50px -36px rgba(0,0,0,.75);
+    overflow:hidden;
+  }
+  .sbar{display:flex;align-items:center;gap:8px;font-size:8px;color:var(--screen-muted);letter-spacing:.04em;min-width:0}
+  .sbar svg{flex:0 0 auto;display:block}
+  .sname{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:600;color:var(--screen-fg);letter-spacing:.03em}
+  .smem{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:7.5px;white-space:nowrap}
+  .shead{display:flex;align-items:baseline;gap:8px}
+  .scn{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:600;font-size:17px;letter-spacing:.08em;color:var(--screen-fg)}
+  .sver{font-size:8px;color:var(--screen-muted);font-family:"Space Grotesk",sans-serif;letter-spacing:.08em}
+  .smenu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;gap:3px;flex:1}
+  .smenu li{display:flex;align-items:center;gap:6px;font-size:10.5px;padding:2px 8px 2px 9px;border-left:2px solid transparent;border-radius:3px;color:var(--screen-fg)}
+  .smenu li::before{content:"";width:4px;height:4px;border-radius:1px;background:var(--screen-muted);opacity:.7;flex:0 0 auto}
+  .smenu .sel{background:var(--screen-sel);border-left-color:var(--screen-accent);color:var(--screen-fg)}
+  .smenu .sel::before{background:var(--screen-accent);opacity:1}
+  .sfoot{border-top:1px solid var(--screen-line);padding-top:6px;font-size:8px;color:var(--screen-muted);letter-spacing:.04em}
+  .caption{margin:9px 0 0;font-size:11px;color:var(--muted);text-align:right;max-width:none}
+  .rec-box{background:var(--card-2);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,38px)}
+  .rec-box p{margin:0 0 12px;max-width:64ch;font-size:14.5px}
+  .rec-box p:last-of-type{margin-bottom:0}
+  .rec-box strong{font-weight:600;color:var(--accent-ink)}
+  .lockup{display:flex;align-items:center;gap:16px;margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+  .lockicon{width:56px;height:56px;flex:0 0 auto;display:block}
+  .lockname{font-family:"Space Grotesk","Helvetica Neue",Arial,sans-serif;font-size:29px;font-weight:600;letter-spacing:-.03em;line-height:1}
+  .lockname span{color:var(--accent)}
+  .lockcn{margin-top:6px;font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:600;font-size:11.5px;letter-spacing:.34em;color:var(--muted)}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-block:26px 6px;color:var(--muted);font-size:12px}
+  @media (max-width:760px){
+    .palette-grid{grid-template-columns:1fr}
+    .device{grid-template-columns:1fr}
+    .screen{max-width:320px;margin:0 auto}
+    .caption{text-align:center}
+  }
+  @media (max-width:520px){
+    .top{gap:12px}
+    .icon{width:80px;height:80px}
+    .card h3{font-size:17px}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="m-coal" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#241512"/>
+      <path d="M28 10 L42 12 L52 20 L54 33 L49 46 L36 53 L22 51 L11 41 L10 26 L17 15 Z" fill="#5A3B2B"/>
+      <path d="M28 10 L42 12 L47 20 L38 26 L26 24 L17 15 Z" fill="#6E4A37"/>
+      <path d="M20 33 L27 29 L32 34 L40 27 L48 31" fill="none" stroke="#F05A1E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".16"/>
+      <path d="M32 34 L35 44 L32 49" fill="none" stroke="#F05A1E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".14"/>
+      <path d="M20 33 L27 29 L32 34 L40 27 L48 31" fill="none" stroke="#F05A1E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 34 L35 44 L32 49" fill="none" stroke="#F05A1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M27 29 L26 22" fill="none" stroke="#F05A1E" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="32" cy="34" r="6" fill="#FFAE3D" opacity=".18"/>
+      <circle cx="32" cy="34" r="2.8" fill="#FFE3A8"/>
+      <circle cx="40" cy="27" r="1.4" fill="#FFAE3D"/>
+      <circle cx="35" cy="44" r="1.2" fill="#FFAE3D"/>
+      <path d="M51 9 C51.5 11.6 52.3 12.4 55 12.9 C52.3 13.4 51.5 14.2 51 16.8 C50.5 14.2 49.7 13.4 47 12.9 C49.7 12.4 50.5 11.6 51 9 Z" fill="#FFAE3D"/>
+      <path d="M57.5 19 C57.85 21.1 58.4 21.65 60.5 22 C58.4 22.35 57.85 22.9 57.5 25 C57.15 22.9 56.6 22.35 54.5 22 C56.6 21.65 57.15 21.1 57.5 19 Z" fill="#F05A1E"/>
+    </symbol>
+    <symbol id="m-flint" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#241512"/>
+      <path d="M6 55 L9 45 L18 40 L26 41 L31 47 L31 55 Z" fill="#5C4030"/>
+      <path d="M9 45 L18 40 L24 44 L16 47 Z" fill="#75543F"/>
+      <path d="M58 55 L55 45 L46 40 L38 41 L33 47 L33 55 Z" fill="#5C4030"/>
+      <path d="M55 45 L46 40 L40 44 L48 47 Z" fill="#75543F"/>
+      <circle cx="32" cy="38" r="8" fill="#FFAE3D" opacity=".18"/>
+      <circle cx="32" cy="38" r="1.8" fill="#FFE3A8"/>
+      <path d="M32 24 C32.8 32.2 35.3 35.4 43 37 C35.3 38.6 32.8 41.8 32 50 C31.2 41.8 28.7 38.6 21 37 C28.7 35.4 31.2 32.2 32 24 Z" fill="#F05A1E"/>
+      <path d="M32 31.4 C32.4 34.6 33.4 35.9 36.6 37 C33.4 38.1 32.4 39.4 32 42.6 C31.6 39.4 30.6 38.1 27.4 37 C30.6 35.9 31.6 34.6 32 31.4 Z" fill="#FFAE3D"/>
+      <circle cx="44" cy="23" r="1.6" fill="#FFAE3D"/>
+      <circle cx="50" cy="18" r="1.1" fill="#F05A1E"/>
+      <circle cx="55" cy="14" r=".9" fill="#FFAE3D" opacity=".9"/>
+    </symbol>
+    <symbol id="m-earth" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#3A241B"/>
+      <path d="M4 18 L16 20" stroke="#241512" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+      <path d="M48 16 L60 18" stroke="#241512" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+      <path d="M4 50 L13 51" stroke="#241512" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+      <path d="M51 50 L60 49" stroke="#241512" stroke-width="2" stroke-linecap="round" opacity=".4"/>
+      <path d="M33 64 L29 56 L34 51 L30 45 L27 39 L32 34 L30 28 L33 22 L32 16" fill="none" stroke="#F05A1E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".15"/>
+      <circle cx="33" cy="61" r="7" fill="#F05A1E" opacity=".22"/>
+      <path d="M29 56 L21 53" fill="none" stroke="#F05A1E" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+      <path d="M36 32 L45 30" fill="none" stroke="#F05A1E" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+      <path d="M27 39 L19 37" fill="none" stroke="#F05A1E" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+      <path d="M33 64 L29 56 L34 51 L30 45 L27 39 L32 34 L30 28 L33 22 L32 16" fill="none" stroke="#F05A1E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M33 64 L29 56 L34 51 L30 45 L27 39 L32 34 L30 28 L33 22 L32 16" fill="none" stroke="#FFBF00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M37 10 C37.45 12.3 38.1 12.95 40.4 13.4 C38.1 13.85 37.45 14.5 37 16.8 C36.55 14.5 35.9 13.85 33.6 13.4 C35.9 12.95 36.55 12.3 37 10 Z" fill="#FFAE3D"/>
+      <circle cx="43" cy="15" r="1.2" fill="#F05A1E"/>
+      <circle cx="28" cy="12.5" r="1.1" fill="#FFAE3D" opacity=".8"/>
+    </symbol>
+    <symbol id="m-pixel" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#241512"/>
+      <rect x="30" y="6" width="4" height="4" fill="#7A250C"/><rect x="26" y="10" width="4" height="4" fill="#7A250C"/><rect x="30" y="10" width="4" height="4" fill="#F05A1E"/><rect x="34" y="10" width="4" height="4" fill="#7A250C"/><rect x="22" y="14" width="4" height="4" fill="#7A250C"/><rect x="26" y="14" width="12" height="4" fill="#F05A1E"/><rect x="38" y="14" width="4" height="4" fill="#7A250C"/><rect x="22" y="18" width="4" height="4" fill="#7A250C"/><rect x="26" y="18" width="12" height="4" fill="#F05A1E"/><rect x="38" y="18" width="4" height="4" fill="#7A250C"/><rect x="18" y="22" width="4" height="4" fill="#7A250C"/><rect x="22" y="22" width="20" height="4" fill="#F05A1E"/><rect x="42" y="22" width="4" height="4" fill="#7A250C"/><rect x="18" y="26" width="4" height="4" fill="#7A250C"/><rect x="22" y="26" width="20" height="4" fill="#F05A1E"/><rect x="42" y="26" width="4" height="4" fill="#7A250C"/><rect x="14" y="30" width="4" height="4" fill="#7A250C"/><rect x="18" y="30" width="28" height="4" fill="#F05A1E"/><rect x="46" y="30" width="4" height="4" fill="#7A250C"/><rect x="14" y="34" width="4" height="4" fill="#7A250C"/><rect x="18" y="34" width="8" height="4" fill="#F05A1E"/><rect x="26" y="34" width="12" height="4" fill="#FFAE3D"/><rect x="38" y="34" width="8" height="4" fill="#F05A1E"/><rect x="46" y="34" width="4" height="4" fill="#7A250C"/><rect x="10" y="38" width="4" height="4" fill="#7A250C"/><rect x="14" y="38" width="8" height="4" fill="#F05A1E"/><rect x="22" y="38" width="20" height="4" fill="#FFAE3D"/><rect x="42" y="38" width="8" height="4" fill="#F05A1E"/><rect x="50" y="38" width="4" height="4" fill="#7A250C"/><rect x="10" y="42" width="4" height="4" fill="#7A250C"/><rect x="14" y="42" width="8" height="4" fill="#F05A1E"/><rect x="22" y="42" width="8" height="4" fill="#FFAE3D"/><rect x="30" y="42" width="4" height="4" fill="#FFE3A8"/><rect x="34" y="42" width="8" height="4" fill="#FFAE3D"/><rect x="42" y="42" width="8" height="4" fill="#F05A1E"/><rect x="50" y="42" width="4" height="4" fill="#7A250C"/><rect x="10" y="46" width="4" height="4" fill="#7A250C"/><rect x="14" y="46" width="12" height="4" fill="#F05A1E"/><rect x="26" y="46" width="12" height="4" fill="#FFAE3D"/><rect x="38" y="46" width="12" height="4" fill="#F05A1E"/><rect x="50" y="46" width="4" height="4" fill="#7A250C"/><rect x="14" y="50" width="4" height="4" fill="#7A250C"/><rect x="18" y="50" width="28" height="4" fill="#F05A1E"/><rect x="46" y="50" width="4" height="4" fill="#7A250C"/><rect x="18" y="54" width="28" height="4" fill="#7A250C"/>
+    </symbol>
+    <symbol id="m-seal" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="12" fill="#C8401A"/>
+      <rect x="5.5" y="5.5" width="53" height="53" rx="3" fill="none" stroke="#F7EFE4" stroke-width="2"/>
+      <text x="32" y="29.5" text-anchor="middle" font-family="'Noto Serif SC','Source Han Serif TC','SimSun','Songti SC',serif" font-weight="900" font-size="22" fill="#F7EFE4">火</text>
+      <text x="32" y="54.5" text-anchor="middle" font-family="'Noto Serif SC','Source Han Serif TC','SimSun','Songti SC',serif" font-weight="900" font-size="22" fill="#F7EFE4">种</text>
+    </symbol>
+    <symbol id="m-key" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#241512"/>
+      <rect x="12" y="37" width="40" height="15" rx="7" fill="#2E1A12"/>
+      <rect x="16" y="27" width="32" height="17" rx="5" fill="#5C4030" stroke="#7A523C" stroke-width="1"/>
+      <path d="M21 30.5 L43 30.5" stroke="#8A6750" stroke-width="1.3" stroke-linecap="round" opacity=".6"/>
+      <circle cx="32" cy="37.5" r="8" fill="#F05A1E" opacity=".18"/>
+      <path d="M32 29.5 C33 32 35.5 33.5 35.5 37 C35.5 40.5 33.2 42.5 30.8 42.5 C28.4 42.5 26.5 40.5 26.5 37.5 C26.5 34.5 28.5 33 29 30.5 C29.5 32 30.5 32.5 30.8 34 C31.2 32 31 30.5 32 29.5 Z" fill="#F05A1E"/>
+      <path d="M31 34.5 C31.6 36.5 33 37.8 33 39.5 C33 41.2 32 42 30.9 42 C29.7 42 28.8 41 28.8 39.7 C28.8 37.9 30.2 36.4 31 34.5 Z" fill="#FFAE3D"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="kicker">EmberOS / 火种 OS</p>
+    <h1>Ember<span>OS</span></h1>
+    <p class="cn-line">火种 OS</p>
+    <p class="lede">LavaX 是熔岩，EmberOS 是熔岩里留下的一点火种：小、暖，重启之后还会重新亮起来。</p>
+    <p class="meta">六个标志方向 · 为 320×240 / 8bpp 外屏与启动器而画</p>
+  </header>
+
+  <section>
+    <div class="sec-head"><h2>颜色</h2><span class="en-label">Palette</span></div>
+    <p class="intro">一套从炭到火芯的暖色。设备屏只认 8bpp 调色板，所以每个方向都先按可用色画，再谈细节。</p>
+    <div class="palette-grid">
+      <div class="swatches">
+        <span class="sw"><span class="chip chip-coal"></span><b>炭</b><code>#241512</code></span>
+        <span class="sw"><span class="chip chip-ember"></span><b>余烬</b><code>#F05A1E</code></span>
+        <span class="sw"><span class="chip chip-amber"></span><b>琥珀</b><code>#FFAE3D</code></span>
+        <span class="sw"><span class="chip chip-core"></span><b>火芯</b><code>#FFE3A8</code></span>
+        <span class="sw"><span class="chip chip-seal"></span><b>封泥</b><code>#C8401A</code></span>
+        <span class="sw"><span class="chip chip-paper"></span><b>纸</b><code>#F7EFE4</code></span>
+      </div>
+      <div>
+        <div class="palette-side">
+          <div class="subhead">设备可用色 / Device</div>
+          <ul class="devlist">
+            <li><span class="dot d-orange"></span><code>#FF8000</code><span class="idx">120</span></li>
+            <li><span class="dot d-amber"></span><code>#FFBF00</code><span class="idx">170</span></li>
+            <li><span class="dot d-red"></span><code>#BF2000</code><span class="idx">44</span></li>
+            <li><span class="dot d-brown"></span><code>#402000</code><span class="idx">42</span></li>
+            <li><span class="dot d-core"></span><code>#FFFFBF</code><span class="idx">235</span></li>
+          </ul>
+        </div>
+        <p class="note">设备默认的 8bpp 调色板是 5×9×5 色立方（索引 16–240）。上面五个是这套暖色在设备上的常用档位；其余层次就近取色，必要时用抖动。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>六个方向</h2><span class="en-label">Directions</span></div>
+    <p class="intro">都从“火”出发，但讲法不同：一块炭、两颗石头、一道地缝、一颗像素、一枚印章、一颗键。每个方向都检查了 32 / 24 / 16 px。</p>
+    <div class="cards">
+      <article class="card">
+        <div class="top">
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-coal"/></svg>
+          <div><div class="num">01</div><h3>炭种<span class="en">Ember Coal</span></h3></div>
+        </div>
+        <p>一块还没熄灭的炭，裂缝里透出光。</p>
+        <p class="fit">适合：系统图标、开机画面</p>
+        <div class="sizes" aria-label="缩放检查 32、24、16 像素">
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-coal"/></svg>
+          <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-coal"/></svg>
+          <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-coal"/></svg>
+          <span class="cap">缩放检查</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="top">
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-flint"/></svg>
+          <div><div class="num">02</div><h3>石火<span class="en">Flint Spark</span></h3></div>
+        </div>
+        <p>两块石头一敲，火星先亮起来。</p>
+        <p class="fit">适合：README 封面、开机第一帧</p>
+        <div class="sizes" aria-label="缩放检查 32、24、16 像素">
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-flint"/></svg>
+          <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-flint"/></svg>
+          <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-flint"/></svg>
+          <span class="cap">缩放检查</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="top">
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-earth"/></svg>
+          <div><div class="num">03</div><h3>地火<span class="en">Earthfire</span></h3></div>
+        </div>
+        <p>地壳裂开，火舌从缝里冲上来。</p>
+        <p class="fit">适合：深色主题、辅助图形</p>
+        <div class="sizes" aria-label="缩放检查 32、24、16 像素">
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-earth"/></svg>
+          <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-earth"/></svg>
+          <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-earth"/></svg>
+          <span class="cap">缩放检查</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="top">
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-pixel"/></svg>
+          <div><div class="num">04</div><h3>像素火种<span class="en">Pixel Ember</span></h3></div>
+        </div>
+        <p>把火种画成 8-bit：它属于 320×240 的屏幕。</p>
+        <p class="fit">最终采用：启动器顶栏、开机启动画面、关于页</p>
+        <div class="sizes" aria-label="缩放检查 32、24、16 像素">
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-pixel"/></svg>
+          <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-pixel"/></svg>
+          <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-pixel"/></svg>
+          <span class="cap">缩放检查</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="top">
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-seal"/></svg>
+          <div><div class="num">05</div><h3>印章<span class="en">Seal</span></h3></div>
+        </div>
+        <p>“火种”二字，一枚印章；文曲星时代的仪式感。</p>
+        <p class="fit">适合：教程扉页、文档封面、贴纸</p>
+        <div class="sizes" aria-label="缩放检查 32、24、16 像素">
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-seal"/></svg>
+          <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-seal"/></svg>
+          <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-seal"/></svg>
+          <span class="cap">缩放检查</span>
+        </div>
+      </article>
+      <article class="card">
+        <div class="top">
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-key"/></svg>
+          <div><div class="num">06</div><h3>键火<span class="en">Key Spark</span></h3></div>
+        </div>
+        <p>Cardputer 的一颗键；火苗就是键帽上的字。</p>
+        <p class="fit">适合：主标、开机画面</p>
+        <div class="sizes" aria-label="缩放检查 32、24、16 像素">
+          <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-key"/></svg>
+          <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-key"/></svg>
+          <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-key"/></svg>
+          <span class="cap">缩放检查</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>在设备上</h2><span class="en-label">On Device</span></div>
+    <div class="device">
+      <div>
+        <p><strong>像素火种按 13×13 像素格绘制。</strong>设备端一格 2 px 就是 26×26，一格 4 px 就是 52×52；没有抗锯齿、没有缩放，落在 8bpp 屏上每一个像素都是准的。</p>
+        <p>启动器示意（不是实机截图）：图标只做标题栏里的 26 px 版本也已够清楚。</p>
+      </div>
+      <div>
+        <div class="screen" role="img" aria-label="启动器示意：EmberOS 火种 OS 的深色启动器，标题栏有像素火种图标，列表中有编辑器、教程、lavac、词典、俄罗斯方块。">
+          <div class="sbar">
+            <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-pixel"/></svg>
+            <span class="sname">EmberOS</span>
+            <span class="smem">MEM 101K · MAX 77.8K</span>
+          </div>
+          <div class="shead"><span class="scn">火种 OS</span><span class="sver">0.1</span></div>
+          <ul class="smenu">
+            <li>编辑器</li>
+            <li class="sel">教程</li>
+            <li>lavac</li>
+            <li>词典</li>
+            <li>俄罗斯方块</li>
+          </ul>
+          <div class="sfoot">上下选择 · Enter 运行</div>
+        </div>
+        <p class="caption">启动器示意 · 320×240</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><h2>建议</h2><span class="en-label">Notes</span></div>
+    <div class="rec-box">
+      <p>最终采用 <strong>像素火种</strong>（04）作为 EmberOS 的统一标志：启动器顶栏、开机启动画面和“关于 EmberOS”页都用它。</p>
+      <p>13×13 的像素格和 320×240 / 8bpp 屏幕是同一套语言：不缩放、不抗锯齿，火种落在设备上每一个像素都是准的。</p>
+      <p>01–03、05–06 保留为备选方向；印章仍可作为中文文档的印章变体，但不再承担系统标志。</p>
+      <div class="lockup">
+        <svg class="lockicon" viewBox="0 0 64 64" aria-hidden="true"><use href="#m-pixel"/></svg>
+        <div>
+          <div class="lockname">Ember<span>OS</span></div>
+          <div class="lockcn">火种 OS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>下一步：选定方向后输出 SVG（16–512 px）、320×240 / 8bpp 设备版与单色版，再接入启动器与 README。</span>
+    <span>页内图形均为内联 SVG · 2026.12</span>
+  </footer>
+</div>
+</body>
+</html>

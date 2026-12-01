@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-labelledby="title desc">
+  <title id="title">EmberOS 标志候选 05 · 印章 Seal</title>
+  <desc id="desc">红色封泥方印，纸色“火种”二字；文字依赖中文字库。</desc>
+<rect width="64" height="64" rx="12" fill="#C8401A"/>
+      <rect x="5.5" y="5.5" width="53" height="53" rx="3" fill="none" stroke="#F7EFE4" stroke-width="2"/>
+      <text x="32" y="29.5" text-anchor="middle" font-family="'Noto Serif SC','Source Han Serif TC','SimSun','Songti SC',serif" font-weight="900" font-size="22" fill="#F7EFE4">火</text>
+      <text x="32" y="54.5" text-anchor="middle" font-family="'Noto Serif SC','Source Han Serif TC','SimSun','Songti SC',serif" font-weight="900" font-size="22" fill="#F7EFE4">种</text>
+</svg>

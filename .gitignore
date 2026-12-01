@@ -1,0 +1,20 @@
+.pio/
+.build/
+libdeps/
+.test-build/
+.dict-build/
+.tutorial-build/
+__pycache__/
+*.pyc
+*.i
+
+# Generated host tools and firmware embedding source
+tools/lavac_host
+src/embedded_lavac.S
+lavac/lavac_device.c
+
+# Raw captures and local editor files
+captures/*.ppm
+.DS_Store
+
+dist/
