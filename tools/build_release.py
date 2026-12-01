@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Release 1.0 assets: a merged flash image and a TF-card ZIP.
+"""Build the release assets: a merged flash image and a TF-card ZIP.
 
 The merged image contains the bootloader, partition table and application, so
 users can flash one file at 0x0. The TF-card ZIP contains first-party apps,
@@ -18,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "1.0"
+VERSION = "1.0.1"
 BUILD = ROOT / ".pio" / "build" / "m5stack-cardputer-captft"
 DIST = ROOT / "dist"
 STAGE = DIST / ".stage"

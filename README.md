@@ -210,15 +210,15 @@ void main()
 
 ## 快速开始
 
-### 直接体验 Release 1.0（推荐）
+### 直接体验 Release 1.0.1（推荐）
 
-GitHub Release 1.0 提供两个预编译资产：
+GitHub [Release 1.0.1](https://github.com/huagc/EmberOS/releases/tag/v1.0.1) 提供以下资产：
 
 | 资产 | 用途 |
 |---|---|
-| `emberos-cardputer-adv-v1.0-firmware.bin` | 合并烧录镜像：bootloader + 分区表 + 固件，写到 `0x0` |
-| `emberos-cardputer-adv-v1.0-tfcard.zip` | TF 卡内容：解压到 FAT32 卡根目录 |
-| `SHA256SUMS-1.0.txt` | 两个资产的 SHA-256 校验值 |
+| `emberos-cardputer-adv-v1.0.1-firmware.bin` | 合并烧录镜像：bootloader + 分区表 + 固件，写到 `0x0` |
+| `emberos-cardputer-adv-v1.0.1-tfcard.zip` | TF 卡内容：解压到 FAT32 卡根目录 |
+| `SHA256SUMS-1.0.1.txt` | 两个资产的 SHA-256 校验值 |
 
 #### 1. 烧录预编译固件
 
@@ -235,7 +235,7 @@ tools/flash_firmware.sh /dev/ttyACM0
 
 ```bash
 esptool.py --chip esp32s3 -p /dev/ttyACM0 -b 115200 --no-stub \
-  write_flash 0x0 emberos-cardputer-adv-v1.0-firmware.bin
+  write_flash 0x0 emberos-cardputer-adv-v1.0.1-firmware.bin
 ```
 
 Windows：
@@ -249,7 +249,7 @@ tools\flash_firmware.bat COM5
 #### 2. 写入 TF 卡
 
 1. 把 TF 卡格式化为 **FAT32**。
-2. 解压 `emberos-cardputer-adv-v1.0-tfcard.zip`，把**压缩包里的内容**放到卡根目录，不要多套一层目录。
+2. 解压 `emberos-cardputer-adv-v1.0.1-tfcard.zip`，把**压缩包里的内容**放到卡根目录，不要多套一层目录。
 3. 卡根目录应看到 `lava/`、`LAVA2/`、`LavaData/`、`README-FIRST.txt`、`THIRD-PARTY.md`。
 
 卡内容包含启动器、编辑器、设备端编译器界面、双语教程、词库、主题和收集的 LavaX 游戏。词库约 57 MB，因此卡包较大。

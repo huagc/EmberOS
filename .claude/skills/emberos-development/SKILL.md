@@ -267,15 +267,15 @@ pio run -e m5stack-cardputer-captft -t upload --upload-port "$PORT"
 
 | 资产 | 说明 |
 |---|---|
-| `dist/emberos-cardputer-adv-v1.0-firmware.bin` | 合并镜像，写 `0x0` |
-| `dist/emberos-cardputer-adv-v1.0-tfcard.zip` | 解压到 FAT32 卡根目录 |
-| `dist/SHA256SUMS-1.0.txt` | 校验值 |
+| `dist/emberos-cardputer-adv-v1.0.1-firmware.bin` | 合并镜像，写 `0x0` |
+| `dist/emberos-cardputer-adv-v1.0.1-tfcard.zip` | 解压到 FAT32 卡根目录 |
+| `dist/SHA256SUMS-1.0.1.txt` | 校验值 |
 
 合并镜像烧录必须使用 USB-JTAG 的无 stub 模式：
 
 ```bash
 esptool.py --chip esp32s3 -p "$PORT" -b 115200 --no-stub write_flash 0x0 \
-  dist/emberos-cardputer-adv-v1.0-firmware.bin
+  dist/emberos-cardputer-adv-v1.0.1-firmware.bin
 ```
 
 或运行 `tools/flash_firmware.sh "$PORT"` / `tools\flash_firmware.bat COMx`。不要省略 `--no-stub`，否则可能报 `Unable to verify flash chip connection`。
@@ -518,7 +518,7 @@ serial_command 'KEY 20,97 500'   # 多键保持 500 ms
 - 中文 README 默认使用 **中文界面 + Paper 主题**截图；英文 README 使用 **英文界面 + Paper 主题**截图。
 - 只有“多语言支持”展示中允许中英文截图并列。
 - “兼容已有 LavaX 生态”中的游戏实机截图必须使用 `PFRAME` 的 320×240 外屏画面（160×80 程序上下有黑边），保留原程序画面与配色，不套用 Paper；神州至少包含开始菜单和进入游戏后的画面。英文 README 使用英文界面的原创 Tetris 截图，第三方中文游戏画廊保留在中文 README。
-- Release 1.0 资产发布前要实际烧录合并镜像并启动验证；TF 卡 ZIP 必须包含教程、词库、主题和收集游戏，并保留第三方许可证提示。
+- 发布资产在发布前要实际烧录合并镜像并启动验证；TF 卡 ZIP 必须包含教程、词库、主题和收集游戏，并保留第三方许可证提示。
 - 用户要求英文 README 时，再统一改用英文 Paper 截图。
 - 开机画面使用独立启动调色板，不受 Paper 限制。
 - 截图优先使用 `CFRAME` 的 320×240 原始结果，不用拉伸后的模糊图片。

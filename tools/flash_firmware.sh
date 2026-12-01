@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Flash the merged Release 1.0 image to a Cardputer ADV.
+# Flash the merged release image to a Cardputer ADV.
 # Cardputer ADV uses USB-JTAG; --no-stub is required.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION=1.0
+VERSION=1.0.1
 DEFAULT_IMAGE="$ROOT/dist/emberos-cardputer-adv-v${VERSION}-firmware.bin"
 
 if [ $# -lt 1 ]; then
